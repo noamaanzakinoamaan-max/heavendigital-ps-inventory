@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: #0a0a0f;
+  color: #e8e8ec;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line bg-panel shadow-sm;
+  }
+  .card-inner {
+    @apply rounded-xl border border-line bg-panel2;
+  }
+  .input {
+    @apply w-full rounded-lg border border-line bg-panel2 px-3 py-2 text-sm text-zinc-100 placeholder-zinc-500 outline-none transition focus:border-brand focus:ring-1 focus:ring-brand;
+  }
+  .label {
+    @apply mb-1 block text-[11px] font-medium uppercase tracking-wider text-muted;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-brand text-white hover:bg-branddark shadow-glow;
+  }
+  .btn-ghost {
+    @apply btn border border-line bg-panel2 text-zinc-200 hover:border-zinc-600 hover:text-white;
+  }
+  .btn-danger {
+    @apply btn border border-red-900 bg-red-950/40 text-red-400 hover:bg-red-950;
+  }
+  .th {
+    @apply px-3 py-2 text-left text-[11px] font-semibold uppercase tracking-wider text-muted;
+  }
+  .td {
+    @apply px-3 py-2 text-sm text-zinc-200 align-middle;
+  }
+  .row {
+    @apply border-t border-line transition-colors hover:bg-panel2/60;
+  }
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #2a2a35;
+  border-radius: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
