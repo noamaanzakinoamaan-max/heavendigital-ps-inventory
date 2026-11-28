@@ -32,6 +32,9 @@ export async function updateSession(request: NextRequest) {
   const isAuthCallback = path.startsWith("/auth");
 
   if (!user && !isLogin && !isAuthCallback) {
+    if (path.startsWith("/api")) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
     const redirectUrl = request.nextUrl.clone();
     redirectUrl.pathname = "/login";
     redirectUrl.searchParams.set("next", path);

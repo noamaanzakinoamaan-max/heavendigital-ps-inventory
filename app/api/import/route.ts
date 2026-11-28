@@ -149,7 +149,7 @@ export async function POST(req: Request) {
           login_email: email,
           password_enc: encryptSecret(String(r.password)),
           psn_profile_name: (r.psnProfileName as string)?.trim() || null,
-          verification_status: r.psnProfileName ? "Verified" : "Unverified",
+          verification_status: "Unverified",
           status: "Available",
           notes: (r.notes as string) || null,
         }).select("id, account_code").single();
