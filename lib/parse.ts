@@ -40,6 +40,7 @@ export interface OrderRecord {
 
 const EMAIL_RE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/;
 const GLOBAL_EMAIL_RE = new RegExp(EMAIL_RE, "g");
+const PHONE_RE = /(\+?91[\s\-]?)?[6-9](?:[\s\-]?\d){9}/;
 
 function normPhone(raw: string): string {
   const digits = raw.replace(/\D/g, "");
@@ -124,7 +125,7 @@ export function parsePurchases(text: string, knownGames: string[]): PurchaseReco
       toNumber(firstMatch(block, /(?:₹|rs\.?|inr)\s*([0-9][0-9,]*(?:\.\d{1,2})?)/i));
     const amountPaid = toNumber(firstMatch(block, /(?:paid|payment|advance|amount\s*paid)\s*(?:is|of|:|=|-)?\s*(?:₹|rs\.?|inr)?\s*([0-9][0-9,]*(?:\.\d{1,2})?)/i));
 
-    const phoneMatch = block.match(/(?<!\d)(\+?91[\-\s]?)?[6-9]\d{9}(?!\d)/);
+    const phoneMatch = block.match(PHONE_RE);
     const sellerContact = phoneMatch ? normPhone(phoneMatch[0]) : null;
 
     const sellerName = firstMatch(block, /(?:seller|source|bought\s*from|from)\s*(?:is|:|=|-)?\s*(@?[A-Za-z0-9_.\-]{2,40})/i);
@@ -169,9 +170,10 @@ export function parseOrders(text: string, knownGames: string[]): OrderRecord[] {
       /(?:psn(?:\s*(?:profile|id|name))?|profile|gamer\s*tag|online\s*id)\s*(?:name)?\s*(?:is|:|=|-)?\s*["'`]?([A-Za-z0-9][A-Za-z0-9_\-\. ]{1,29})/i
     );
     const orderId = firstMatch(block, /(?:order\s*(?:id|no|number|#)?|ord)\s*(?:is|:|=|-)?\s*#?([A-Za-z0-9\-_/]{3,})/i);
+    const matchCodeFixed = matchCode && orderId && matchCode.toLowerCase() === orderId.toLowerCase() ? null : matchCode;
     const customerName = firstMatch(block, /(?:customer|buyer|name|cust)\s*(?:is|:|=|-)?\s*([A-Za-z][A-Za-z .]{1,40})/i);
 
-    const phoneMatch = block.match(/(?<!\d)(\+?91[\-\s]?)?[6-9]\d{9}(?!\d)/);
+    const phoneMatch = block.match(PHONE_RE);
     const whatsapp = phoneMatch ? normPhone(phoneMatch[0]) : null;
 
     const amountReceived =
@@ -196,7 +198,7 @@ export function parseOrders(text: string, knownGames: string[]): OrderRecord[] {
       id: `row-${i}-${Math.random().toString(36).slice(2, 8)}`,
       matchEmail,
       matchProfile,
-      matchCode,
+      matchCode: matchCodeFixed,
       gameName,
       customerName,
       whatsapp,
